@@ -1,0 +1,16 @@
+{% for i in data %}
+<div class="card w-50 mb-3">
+  <div class="card-body">
+
+    <h5 class="card-title">{{ i.source }}</h5>
+
+    <p class="card-text">
+      Amount: {{ i.amount }} |
+      Date: {{ i.datetime }}
+    </p>
+
+    <a href="{% url 'cash-edit' i.id %}" class="btn btn-primary">Edit</a>
+
+  </div>
+</div>
+{% endfor %}
