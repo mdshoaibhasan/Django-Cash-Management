@@ -15,7 +15,7 @@ class ProfileModel(models.Model):
     image = models.ImageField( upload_to='profile/', null=True)
 
     def __str__(self):
-        return self.name
+        return self.name or self.user.username
     
     
 class AddCashModel(models.Model):

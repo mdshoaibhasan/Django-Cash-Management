@@ -141,8 +141,8 @@ def addCashPage(request):
     })
 
 @login_required()
-def editCashPage(request,id):
-    catch_id = AddCashModel.objects.get(id=id)
+def editCashPage(request, pk):
+    catch_id = get_object_or_404(AddCashModel, id=pk, user=request.user)
     if request.method == 'POST':
         form = AddCashForm(request.POST,instance = catch_id)
         if form.is_valid():
@@ -150,7 +150,7 @@ def editCashPage(request,id):
             data = form.save(commit=False)
             data.user = request.user
             data.save()
-            return redirect('listCash')
+            return redirect('cash-list')
 
     title = "Edit Cash Form"
     btn= 'Edit'
@@ -174,7 +174,7 @@ def cashListPage(request):
 
 @login_required()
 def deleteCashPage(request, pk):
-    AddCashModel.objects.get(id =pk).delete()
+    get_object_or_404(AddCashModel, id=pk, user=request.user).delete()
     return redirect('dashboard')
 
 
@@ -221,6 +221,6 @@ def expenseEditPage(request, pk):
 
 @login_required()
 def expenseDeletePage(request, pk):
-    ExpenseModel.objects.get(id = pk).delete()
-    return redirect('addcash.html')
+    get_object_or_404(ExpenseModel, id=pk, user=request.user).delete()
+    return redirect('dashboard')
 
