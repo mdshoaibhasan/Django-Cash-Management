@@ -33,6 +33,8 @@ python manage.py runserver
 
 Open http://127.0.0.1:8000/ to register, then log in at /login/ to reach the dashboard.
 
+Set `DJANGO_SECRET_KEY` in your environment before running in production (see `.env.example`). Without it, a development-only key is used. `migrate` creates a fresh `db.sqlite3`, which stays out of git.
+
 ## Project structure
 
 ```
